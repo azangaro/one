@@ -1,244 +1,48 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Servidor Fuera de Línea - Volveremos Pronto</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --warning: #f59e0b;
-            --error: #ef4444;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-        }
-
-        .container {
-            background-color: var(--card-bg);
-            max-width: 500px;
-            width: 100%;
-            padding: 2.5rem 2rem;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .icon-wrapper {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 1.5rem;
-            background: rgba(245, 158, 11, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .icon-wrapper svg {
-            width: 40px;
-            height: 40px;
-            color: var(--warning);
-        }
-
-        .pulse {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 2px solid var(--warning);
-            animation: pulse-ring 2s infinite ease-out;
-        }
-
-        @keyframes pulse-ring {
-            0% { transform: scale(0.9); opacity: 0.8; }
-            100% { transform: scale(1.4); opacity: 0; }
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--warning);
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.35rem 0.85rem;
-            border-radius: 9999px;
-            margin-bottom: 1rem;
-        }
-
-        h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            line-height: 1.2;
-        }
-
-        p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            background-color: var(--accent);
-            color: #0f172a;
-            font-weight: 600;
-            font-size: 0.95rem;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
-            text-decoration: none;
-        }
-
-        .btn:hover:not(:disabled) {
-            background-color: var(--accent-hover);
-            color: #ffffff;
-        }
-
-        .btn:active:not(:disabled) {
-            transform: scale(0.98);
-        }
-
-        .btn:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        .spin {
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-
-        .status-msg {
-            margin-top: 1rem;
-            font-size: 0.85rem;
-            color: var(--error);
-            min-height: 1.25rem;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .status-msg.visible {
-            opacity: 1;
-        }
-
-        .footer {
-            margin-top: 1.5rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>503 - Servicio no disponible temporalmente</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f8;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .container {
+      max-width: 500px;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: #d9534f;
+    }
+    h2 {
+      font-size: 1.5rem;
+      margin: 0.5rem 0 1rem;
+    }
+    p {
+      color: #666;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body>
-
-    <div class="container">
-        <div class="icon-wrapper">
-            <div class="pulse"></div>
-            <!-- Icono de servidor / mantenimiento en SVG integrado -->
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
-            </svg>
-        </div>
-
-        <span class="badge">Estado del Sistema: Fuera de Línea</span>
-        
-        <h1>Servidor temporalmente fuera de línea</h1>
-        
-        <p>
-            Estamos realizando tareas de mantenimiento y mejoras en nuestra plataforma para ofrecerte un mejor servicio. <strong>Volveremos pronto.</strong>
-        </p>
-
-        <button id="retry-btn" class="btn" type="button">
-            <svg id="retry-icon" width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-            <span id="retry-text">Reintentar conexión</span>
-        </button>
-
-        <div id="status-msg" class="status-msg" aria-live="polite"></div>
-
-        <div class="footer">
-            Gracias por tu paciencia y comprensión.
-        </div>
-    </div>
-
-    <script>
-        const TARGET_URL = 'https://web.sistemhouse.com/sunat/';
-        const retryBtn = document.getElementById('retry-btn');
-        const retryIcon = document.getElementById('retry-icon');
-        const retryText = document.getElementById('retry-text');
-        const statusMsg = document.getElementById('status-msg');
-
-        retryBtn.addEventListener('click', async () => {
-            retryBtn.disabled = true;
-            retryIcon.classList.add('spin');
-            retryText.textContent = 'Verificando...';
-            statusMsg.classList.remove('visible');
-
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 5000);
-
-            try {
-                const response = await fetch(TARGET_URL, {
-                    method: 'HEAD',
-                    cache: 'no-store',
-                    signal: controller.signal
-                });
-
-                clearTimeout(timeoutId);
-
-                if (response.ok) {
-                    retryText.textContent = '¡Conectado! Redirigiendo...';
-                    window.location.href = TARGET_URL;
-                    return;
-                }
-
-                throw new Error(`HTTP ${response.status}`);
-            } catch (error) {
-                clearTimeout(timeoutId);
-                statusMsg.textContent = 'El destino aún no responde o bloqueó la verificación. Intenta nuevamente.';
-                statusMsg.classList.add('visible');
-                retryBtn.disabled = false;
-                retryIcon.classList.remove('spin');
-                retryText.textContent = 'Reintentar conexión';
-            }
-        });
-    </script>
-
+  <div class="container">
+    <h1>503</h1>
+    <h2>Servidor no disponible temporalmente</h2>
+    <p>Estamos realizando tareas de mantenimiento o experimentando una alta carga de tráfico. Por favor, vuelve a intentarlo en unos minutos.</p>
+  </div>
 </body>
 </html>
